@@ -20,7 +20,7 @@ import { toNodeHandler } from '@modelcontextprotocol/node';
 import { createServer } from './server.ts';
 
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
-import type { NodeIncomingMessageLike, NodeServerResponseLike } from '@modelcontextprotocol/node';
+import type { NodeIncomingMessageLike } from '@modelcontextprotocol/node';
 import type { ServerConfig } from './config.ts';
 
 export interface RateLimitOptions {
@@ -207,10 +207,7 @@ export function createHttpServer(options: HttpServerOptions): RunningHttpServer 
     // SDK'nın `...Like` tipleri `exactOptionalPropertyTypes` altında Node'un tipleriyle birebir
     // örtüşmüyor; protokol sınırı tam olarak burası olduğu için dar bir cast yapıyoruz.
     void Promise.resolve(
-      nodeHandler(
-        request as unknown as NodeIncomingMessageLike,
-        response,
-      ),
+      nodeHandler(request as unknown as NodeIncomingMessageLike, response),
     ).catch((error: unknown) => {
       const message = error instanceof Error ? error.message : String(error);
       log(`istek işlenemedi: ${message}`);
