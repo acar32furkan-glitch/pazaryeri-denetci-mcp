@@ -209,7 +209,7 @@ export function createHttpServer(options: HttpServerOptions): RunningHttpServer 
     void Promise.resolve(
       nodeHandler(
         request as unknown as NodeIncomingMessageLike,
-        response as unknown as NodeServerResponseLike,
+        response,
       ),
     ).catch((error: unknown) => {
       const message = error instanceof Error ? error.message : String(error);

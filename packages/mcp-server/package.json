@@ -20,16 +20,16 @@
     "pazaryeri-denetci-mcp": "./dist/bin.js"
   },
   "dependencies": {
-    "@modelcontextprotocol/node": "^2.1.1",
-    "@modelcontextprotocol/server": "^2.3.1",
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
     "@pazaryeri-denetci/catalog-io": "workspace:*",
     "@pazaryeri-denetci/core": "workspace:*",
     "@pazaryeri-denetci/mock-data": "workspace:*",
-    "zod": "^4.6.7",
-    "@pazaryeri-denetci/suggest": "workspace:*"
+    "@pazaryeri-denetci/suggest": "workspace:*",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "^2.3.1",
+    "@modelcontextprotocol/client": "^2.6.0",
     "esbuild": "^0.28.2"
   }
 }
